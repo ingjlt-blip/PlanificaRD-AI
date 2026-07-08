@@ -1,0 +1,370 @@
+/* Design system de componentes para PlanificaRD AI.
+   Sigue metodología BEM y usa variables CSS para todos los valores visuales.
+*/
+
+/* ----------------------------------------
+   Botones
+---------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: var(--border-width) var(--border-style) transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-fast);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-primary-700) 100%);
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover {
+  background: linear-gradient(135deg, var(--color-primary-900) 0%, var(--color-primary-800) 100%);
+}
+
+.btn--secondary {
+  background: var(--color-white);
+  color: var(--color-primary-800);
+  border-color: var(--color-border);
+}
+
+.btn--secondary:hover {
+  border-color: var(--color-primary-600);
+  color: var(--color-primary-700);
+}
+
+.btn--accent {
+  background: linear-gradient(135deg, var(--color-accent-600) 0%, var(--color-accent-500) 100%);
+  color: var(--color-white);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-primary-800);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.btn--ghost:hover {
+  background: var(--color-neutral-100);
+}
+
+.btn:disabled,
+.btn--disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ----------------------------------------
+   Inputs y controles
+---------------------------------------- */
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: var(--border-width) var(--border-style) var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-neutral-400);
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--color-neutral-400);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--color-accent-600);
+  box-shadow: var(--focus-ring);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  background-color: var(--color-neutral-100);
+  color: var(--color-neutral-500);
+  cursor: not-allowed;
+}
+
+/* ----------------------------------------
+   Cards
+---------------------------------------- */
+.card {
+  background: var(--color-surface-elevated);
+  border: var(--border-width) var(--border-style) var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--transition-base), transform var(--transition-base), border-color var(--transition-base);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.card--elevated {
+  box-shadow: var(--shadow-sm);
+}
+
+.card__header,
+.card__body,
+.card__footer {
+  padding: var(--space-4);
+}
+
+.card__header {
+  border-bottom: var(--border-width) var(--border-style) var(--color-border);
+}
+
+.card__footer {
+  border-top: var(--border-width) var(--border-style) var(--color-border);
+}
+
+/* ----------------------------------------
+   Badges
+---------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+.badge--primary {
+  background: rgba(11, 60, 107, 0.12);
+  color: var(--color-primary-800);
+}
+
+.badge--accent {
+  background: rgba(30, 142, 90, 0.14);
+  color: var(--color-accent-700);
+}
+
+.badge--neutral {
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-700);
+}
+
+/* ----------------------------------------
+   Alertas
+---------------------------------------- */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width) var(--border-style) transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.alert--info {
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--color-info-600);
+  border-color: rgba(37, 99, 235, 0.2);
+}
+
+.alert--success {
+  background: rgba(30, 142, 90, 0.1);
+  color: var(--color-success-600);
+  border-color: rgba(30, 142, 90, 0.2);
+}
+
+.alert--warning {
+  background: rgba(183, 121, 31, 0.1);
+  color: var(--color-warning-600);
+  border-color: rgba(183, 121, 31, 0.2);
+}
+
+.alert--danger {
+  background: rgba(192, 57, 43, 0.1);
+  color: var(--color-danger-600);
+  border-color: rgba(192, 57, 43, 0.2);
+}
+
+/* ----------------------------------------
+   Tablas
+---------------------------------------- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-bottom: var(--border-width) var(--border-style) var(--color-border);
+}
+
+.table thead th {
+  background: var(--color-neutral-50);
+  color: var(--color-neutral-700);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.table tbody tr:hover {
+  background: var(--color-neutral-50);
+}
+
+/* ----------------------------------------
+   Dropdown, modal y tooltip
+---------------------------------------- */
+.dropdown,
+.modal,
+.tooltip {
+  position: relative;
+}
+
+.dropdown__menu,
+.modal__dialog,
+.tooltip__content {
+  background: var(--color-white);
+  border: var(--border-width) var(--border-style) var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.modal__dialog {
+  max-width: 32rem;
+  padding: var(--space-6);
+}
+
+.tooltip__content {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-700);
+}
+
+/* ----------------------------------------
+   Toast
+---------------------------------------- */
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 14rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+/* ----------------------------------------
+   Scrollbar
+---------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: var(--radius-pill);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ----------------------------------------
+   Estados interactivos y accesibles
+---------------------------------------- */
+.is-hovered,
+.btn:hover,
+.card:hover,
+.badge:hover {
+  transition: all var(--transition-base);
+}
+
+.is-active,
+.btn:active {
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.16);
+}
+
+.is-disabled,
+:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ----------------------------------------
+   Tipografía de utilidad
+---------------------------------------- */
+.u-text-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.u-text-subtitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.u-text-caption {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* ----------------------------------------
+   Layout responsive del sistema
+---------------------------------------- */
+@media (max-width: 768px) {
+  .btn {
+    width: 100%;
+  }
+
+  .card__header,
+  .card__body,
+  .card__footer {
+    padding: var(--space-3);
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "cards": [
+    { "title": "Proyectos activos", "value": "12", "detail": "6 en seguimiento" },
+    { "title": "Tareas completadas", "value": "84%", "detail": "Última semana" },
+    { "title": "Tiempo de respuesta", "value": "2.4h", "detail": "Asistente IA" },
+    { "title": "Equipo conectado", "value": "24", "detail": "Miembros" }
+  ],
+  "activity": [
+    { "title": "Revisión de roadmap", "meta": "Hace 20 min", "tag": "Prioridad" },
+    { "title": "Actualización de plan", "meta": "Hace 1 hora", "tag": "Equipo" },
+    { "title": "Análisis de métricas", "meta": "Hoy", "tag": "IA" }
+  ],
+  "suggestions": [
+    { "title": "Automatizar resumen semanal", "meta": "Sugerido para tu equipo", "tag": "Nuevo" },
+    { "title": "Priorizar tareas críticas", "meta": "Basado en actividad reciente", "tag": "Optimizar" },
+    { "title": "Revisar tablero de riesgos", "meta": "Recomendación IA", "tag": "Asistente" }
+  ],
+  "calendar": [
+    { "title": "Reunión de estrategia", "meta": "09:00", "tag": "Mañana" },
+    { "title": "Entrega de propuesta", "meta": "14:30", "tag": "Hoy" },
+    { "title": "Seguimiento con cliente", "meta": "18:00", "tag": "Tarde" }
+  ]
+}

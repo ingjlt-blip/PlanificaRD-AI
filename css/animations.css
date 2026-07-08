@@ -1,0 +1,98 @@
+/* Animaciones y transiciones del design system de PlanificaRD AI. */
+
+/* ----------------------------------------
+   Transiciones base
+---------------------------------------- */
+:root {
+  --transition-fast: 140ms ease-in-out;
+  --transition-base: 220ms ease-in-out;
+  --transition-slow: 320ms ease-in-out;
+}
+
+/* ----------------------------------------
+   Animaciones de entrada
+---------------------------------------- */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ----------------------------------------
+   Utilidades de animación
+---------------------------------------- */
+.is-animated {
+  animation-duration: var(--transition-slow);
+  animation-fill-mode: both;
+}
+
+.is-animated--fade-in {
+  animation-name: fade-in;
+}
+
+.is-animated--fade-in-up {
+  animation-name: fade-in-up;
+}
+
+.is-animated--scale-in {
+  animation-name: scale-in;
+}
+
+/* ----------------------------------------
+   Estados de interacción
+---------------------------------------- */
+.btn,
+.card,
+.input,
+.select,
+.textarea,
+.badge {
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-fast);
+}
+
+.btn:hover,
+.card:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active,
+.card:active {
+  transform: translateY(0);
+}
+
+/* ----------------------------------------
+   Motion preference respect
+---------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
